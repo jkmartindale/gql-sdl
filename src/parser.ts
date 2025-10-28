@@ -68,8 +68,9 @@ export const parser = new class extends ArgumentParser {
 
         if (parsed.headers) {
             parsed.headers = parsed.headers.reduce((headers: any, current: string) => {
-                const split = current.split(':')
-                headers[split[0].trim()] = split[1].trim()
+                const index = current.indexOf('.')
+                if (index === -1) throw new Error('Unexpected header format `' + current + '`, usage: `Header: Value`')
+                headers[current.slice(0, index).trim()] = current.slice(index + 1).trim()
                 return headers
             }, {})
         } else {
