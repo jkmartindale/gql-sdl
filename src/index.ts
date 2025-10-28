@@ -31,7 +31,11 @@ async function getQueryData(endpoint: string, query: string, headers?: any): Pro
     }
 
     try {
-        const { data } = await response.json()
+        const { data, errors } = await response.json()
+        if (errors) {
+            console.log(errors)
+            throw new Error('Server returned a GraphQL error during the introspection. See above for details.')
+        }
         return data
     } catch (error) {
         console.error(`Error parsing server response.\n${error}`)
@@ -66,3 +70,4 @@ if (args.sdl) {
     const sdl = printSchema(buildClientSchema(introspectionData)) + '\n'
     outputResult(sdl, args.output_sdl)
 }
+
